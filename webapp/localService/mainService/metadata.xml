@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="Z_PAYMENT_LOT_SRV" xml:lang="en" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityType Name="PaymentLot" sap:content-version="1">
+            <Key>
+                <PropertyRef Name="LotId" />
+            </Key>
+            <Property Name="LotId" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Lot ID" sap:creatable="false" sap:updatable="false" />
+            <Property Name="Description" Type="Edm.String" MaxLength="40" sap:label="Description" />
+            <Property Name="Status" Type="Edm.String" MaxLength="10" sap:label="Status" />
+            <Property Name="TotalAmount" Type="Edm.Decimal" Precision="13" Scale="2" sap:label="Total Amount" sap:unit="Currency" />
+            <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:semantics="currency-code" />
+            <Property Name="CreatedOn" Type="Edm.DateTime" Precision="7" sap:label="Created On" sap:display-format="Date" />
+            <Property Name="StatusCriticality" Type="Edm.Int16" sap:label="Status Criticality" />
+            <NavigationProperty Name="ToItems" Relationship="Z_PAYMENT_LOT_SRV.Assoc_Lot_Items" FromRole="FromRole_Lot" ToRole="ToRole_Items" />
+        </EntityType>
+        <EntityType Name="PaymentItem" sap:content-version="1">
+            <Key>
+                <PropertyRef Name="ItemId" />
+                <PropertyRef Name="LotId" />
+            </Key>
+            <Property Name="LotId" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Lot ID" />
+            <Property Name="ItemId" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Item Pos" />
+            <Property Name="PayerName" Type="Edm.String" MaxLength="40" sap:label="Payer Name" />
+            <Property Name="Amount" Type="Edm.Decimal" Precision="13" Scale="2" sap:label="Amount" sap:unit="Currency" />
+            <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:semantics="currency-code" />
+            <Property Name="PostingDate" Type="Edm.DateTime" Precision="7" sap:label="Posting Date" sap:display-format="Date" />
+        </EntityType>
+        <Association Name="Assoc_Lot_Items" sap:content-version="1">
+            <End Type="Z_PAYMENT_LOT_SRV.PaymentLot" Multiplicity="1" Role="FromRole_Lot" />
+            <End Type="Z_PAYMENT_LOT_SRV.PaymentItem" Multiplicity="*" Role="ToRole_Items" />
+        </Association>
+        <EntityContainer Name="Z_PAYMENT_LOT_SRV_Entities" m:IsDefaultEntityContainer="true">
+            <EntitySet Name="PaymentLotSet" EntityType="Z_PAYMENT_LOT_SRV.PaymentLot" sap:creatable="true" sap:updatable="true" sap:deletable="true" />
+            <EntitySet Name="PaymentItemSet" EntityType="Z_PAYMENT_LOT_SRV.PaymentItem" />
+
+            <AssociationSet Name="Assoc_Lot_Items_Set" Association="Z_PAYMENT_LOT_SRV.Assoc_Lot_Items" sap:creatable="false" sap:updatable="false" sap:deletable="false">
+                <End EntitySet="PaymentLotSet" Role="FromRole_Lot" />
+                <End EntitySet="PaymentItemSet" Role="ToRole_Items" />
+            </AssociationSet>
+        </EntityContainer>
+    </Schema>
+</edmx:DataServices>
+</edmx:Edmx>

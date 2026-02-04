@@ -1,0 +1,47 @@
+[
+  {
+    "LotId": "PAY001",
+    "Description": "Incoming Bank Transfers",
+    "Status": "Open",
+    "StatusCriticality": 3,
+    "TotalAmount": "15000.00",
+    "Currency": "PLN",
+    "CreatedOn": "/Date(1738233600000)/",
+    "ToItems": [
+      {
+        "LotId": "PAY001",
+        "ItemId": "0010",
+        "PayerName": "Jan Kowalski",
+        "Amount": "5000.00",
+        "Currency": "PLN",
+        "PostingDate": "/Date(1738233600000)/"
+      },
+      {
+        "LotId": "PAY001",
+        "ItemId": "0020",
+        "PayerName": "Anna Nowak",
+        "Amount": "10000.00",
+        "Currency": "PLN",
+        "PostingDate": "/Date(1738233600000)/"
+      }
+    ]
+  },
+  {
+    "LotId": "PAY002",
+    "Description": "Cash Desk Payments",
+    "Status": "Closed",
+    "StatusCriticality": 0,
+    "TotalAmount": "4500.50",
+    "Currency": "EUR",
+    "CreatedOn": "/Date(1735733600000)/"
+  },
+  {
+    "LotId": "PAY003",
+    "Description": "Manual Adjustments Jan",
+    "Status": "Pending",
+    "StatusCriticality": 2,
+    "TotalAmount": "0.00",
+    "Currency": "PLN",
+    "CreatedOn": "/Date(1738320000000)/"
+  }
+]
