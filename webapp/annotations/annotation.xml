@@ -21,6 +21,35 @@
                         <PropertyPath>CreatedOn</PropertyPath>
                     </Collection>
                 </Annotation>
+
+                <Annotation Term="UI.DataPoint" Qualifier="HeaderStatus">
+                    <Record>
+                        <PropertyValue Property="Title" String="{@i18n>labelStatus}" />
+                        <PropertyValue Property="Value" Path="Status" />
+                        <PropertyValue Property="Criticality" Path="StatusCriticality" />
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.DataPoint" Qualifier="HeaderAmount">
+                    <Record>
+                        <PropertyValue Property="Title" String="{@i18n>labelAmount}" />
+                        <PropertyValue Property="Value" Path="TotalAmount" />
+                        <PropertyValue Property="Trend" EnumMember="UI.TrendType/StrongUp" />
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.HeaderFacets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#HeaderAmount" />
+                        </Record>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#HeaderStatus" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+
                 <Annotation Term="UI.LineItem">
                     <Collection>
                         <Record Type="UI.DataField">
